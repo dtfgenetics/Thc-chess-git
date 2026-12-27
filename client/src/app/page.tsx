@@ -1,3 +1,4 @@
+import Image from "next/image";
 import CreateGame from "@/components/home/CreateGame";
 import JoinGame from "@/components/home/JoinGame";
 import PublicGames from "@/components/home/PublicGames/PublicGames";
@@ -6,7 +7,7 @@ export const revalidate = 0;
 
 export default function Home() {
   return (
-    <main className="kush-home-shell">
+    <div className="kush-home-shell">
       <section className="kush-home-hero" aria-labelledby="kush-home-title">
         <div className="kush-home-copy">
           <p className="kush-home-eyebrow">DTF GAMES · LIVE MULTIPLAYER CHESS</p>
@@ -29,7 +30,9 @@ export default function Home() {
         </div>
 
         <aside className="kush-home-emblem" aria-label="Kush Kings match format">
-          <div className="kush-crown-mark" aria-hidden="true">♔</div>
+          <div className="kush-crown-mark" aria-hidden="true">
+            <Image src="/kush-kings-mark.svg" alt="" width={104} height={104} unoptimized />
+          </div>
           <span>THE GROW ROOM</span>
           <strong>1 v 1</strong>
           <small>Private room · spectators welcome</small>
@@ -38,13 +41,6 @@ export default function Home() {
 
       <section className="kush-lobby-layout" aria-label="Play Kush Kings Chess">
         <div className="kush-lobby-primary">
-          <div className="kush-section-heading">
-            <div>
-              <p>OPEN BOARDS</p>
-              <h2>Enter the arena</h2>
-            </div>
-            <span>Live rooms</span>
-          </div>
           <PublicGames />
         </div>
 
@@ -79,6 +75,6 @@ export default function Home() {
           <li><span>04</span><strong>Review the run</strong><p>Navigate move history and archived results.</p></li>
         </ol>
       </section>
-    </main>
+    </div>
   );
 }

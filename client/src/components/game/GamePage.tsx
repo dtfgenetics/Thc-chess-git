@@ -11,6 +11,7 @@ import {
 
 import type { FormEvent } from "react";
 
+import Image from "next/image";
 import { SessionContext } from "@/context/session";
 import { useContext, useEffect, useReducer, useRef, useState } from "react";
 
@@ -377,8 +378,8 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
         background:
           lobby.actualGame.get(move.to as Square) &&
           lobby.actualGame.get(move.to as Square)?.color !== lobby.actualGame.get(square)?.color
-            ? `radial-gradient(circle, ${KUSH_BOARD_THEME.legalMove} 85%, transparent 85%)`
-            : `radial-gradient(circle, ${KUSH_BOARD_THEME.legalMove} 25%, transparent 25%)`,
+            ? `radial-gradient(circle, transparent 58%, ${KUSH_BOARD_THEME.legalCapture} 60%, ${KUSH_BOARD_THEME.legalCapture} 74%, transparent 76%)`
+            : `radial-gradient(circle, ${KUSH_BOARD_THEME.legalMove} 22%, transparent 24%)`,
         borderRadius: "50%"
       };
       return move;
@@ -644,12 +645,13 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
       <div className="relative h-min">
         {/* overlay */}
         {(!lobby.white?.id || !lobby.black?.id) && (
-          <div className="absolute bottom-0 right-0 top-0 z-10 flex h-full w-full items-center justify-center bg-black bg-opacity-70">
-            <div className="bg-base-200 flex w-full items-center justify-center gap-4 px-2 py-4">
-              {KUSH_COPY.waitingForOpponent}
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-black/65 p-4 backdrop-blur-[2px]">
+            <div className="bg-base-200 border-base-content/15 flex max-w-sm flex-col items-center gap-3 rounded-2xl border px-6 py-5 text-center shadow-2xl">
+              <Image src="/kush-kings-mark.svg" alt="" width={44} height={44} unoptimized className="h-11 w-11 rounded-lg" />
+              <p className="font-semibold">{KUSH_COPY.waitingForOpponent}</p>
               {session?.user?.id !== lobby.white?.id && session?.user?.id !== lobby.black?.id && (
                 <button
-                  className={"btn btn-secondary" + (playBtnLoading ? " btn-disabled" : "")}
+                  className={"btn btn-secondary btn-sm px-5 font-bold normal-case" + (playBtnLoading ? " btn-disabled" : "")}
                   onClick={clickPlay}
                 >
                   {lobby.white?.id ? KUSH_COPY.joinDarkSide : KUSH_COPY.joinLightSide}
@@ -804,7 +806,8 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
               >
                 <label
                   tabIndex={0}
-                  className="badge badge-md bg-base-300 text-base-content h-8 gap-1 font-mono text-xs sm:h-5 sm:text-sm"
+                  aria-label="Copy or share match link"
+                  className="badge badge-md bg-base-300 text-base-content h-8 cursor-pointer gap-1.5 px-3 font-mono text-xs hover:bg-base-200"
                   onClick={() => void shareInvite()}
                 >
                   <IconCopy size={16} />
@@ -826,10 +829,12 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
                 <tbody>{getMoveListHtml()}</tbody>
               </table>
             </div>
-            <div className="flex h-4 w-full">
+            <div className="flex w-full gap-1 pt-1">
               <button
+                type="button"
+                aria-label="First move"
                 className={
-                  "btn btn-sm flex-grow rounded-r-none" +
+                  "btn btn-sm flex-grow" +
                   (navIndex === 0 || lobby.actualGame.history().length <= 1 ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(0)}
@@ -837,8 +842,10 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
                 <IconPlayerSkipBack size={18} />
               </button>
               <button
+                type="button"
+                aria-label="Previous move"
                 className={
-                  "btn btn-sm flex-grow rounded-none" +
+                  "btn btn-sm flex-grow" +
                   (navIndex === 0 || lobby.actualGame.history().length <= 1 ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(navIndex === null ? "prev" : navIndex - 1)}
@@ -846,16 +853,20 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
                 <IconChevronLeft size={18} />
               </button>
               <button
+                type="button"
+                aria-label="Next move"
                 className={
-                  "btn btn-sm flex-grow rounded-none" + (navIndex === null ? " btn-disabled" : "")
+                  "btn btn-sm flex-grow" + (navIndex === null ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(navIndex === null ? null : navIndex + 1)}
               >
                 <IconChevronRight size={18} />
               </button>
               <button
+                type="button"
+                aria-label="Latest move"
                 className={
-                  "btn btn-sm flex-grow rounded-l-none" + (navIndex === null ? " btn-disabled" : "")
+                  "btn btn-sm flex-grow" + (navIndex === null ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(null)}
               >
@@ -865,7 +876,7 @@ export default function GamePage({ initialLobby }: { initialLobby: Game }) {
           </div>
         </div>
 
-        <div className="relative h-60 w-full min-w-fit">
+        <div className="relative h-60 w-full min-w-0">
           {(lobby.endReason ||
             (lobby.pgn &&
               lobby.white &&

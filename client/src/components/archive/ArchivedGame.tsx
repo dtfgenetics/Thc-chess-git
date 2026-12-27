@@ -334,7 +334,8 @@ export default function ArchivedGame({ game }: { game: Game }) {
               >
                 <label
                   tabIndex={0}
-                  className="badge badge-md bg-base-300 text-base-content h-8 gap-1 font-mono text-xs sm:h-5 sm:text-sm"
+                  aria-label="Copy archived match link"
+                  className="badge badge-md bg-base-300 text-base-content h-8 cursor-pointer gap-1.5 px-3 font-mono text-xs hover:bg-base-200"
                   onClick={copyLink}
                 >
                   <IconCopy size={16} />
@@ -350,10 +351,12 @@ export default function ArchivedGame({ game }: { game: Game }) {
                 <tbody>{getMoveListHtml()}</tbody>
               </table>
             </div>
-            <div className="flex h-4 w-full">
+            <div className="flex w-full gap-1 pt-1">
               <button
+                type="button"
+                aria-label="First move"
                 className={
-                  "btn btn-sm flex-grow rounded-r-none" +
+                  "btn btn-sm flex-grow" +
                   (navIndex === 0 || actualGame.history().length <= 1 ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(0)}
@@ -361,8 +364,10 @@ export default function ArchivedGame({ game }: { game: Game }) {
                 <IconPlayerSkipBack size={18} />
               </button>
               <button
+                type="button"
+                aria-label="Previous move"
                 className={
-                  "btn btn-sm flex-grow rounded-none" +
+                  "btn btn-sm flex-grow" +
                   (navIndex === 0 || actualGame.history().length <= 1 ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(navIndex === null ? "prev" : navIndex - 1)}
@@ -370,16 +375,20 @@ export default function ArchivedGame({ game }: { game: Game }) {
                 <IconChevronLeft size={18} />
               </button>
               <button
+                type="button"
+                aria-label="Next move"
                 className={
-                  "btn btn-sm flex-grow rounded-none" + (navIndex === null ? " btn-disabled" : "")
+                  "btn btn-sm flex-grow" + (navIndex === null ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(navIndex === null ? null : navIndex + 1)}
               >
                 <IconChevronRight size={18} />
               </button>
               <button
+                type="button"
+                aria-label="Latest move"
                 className={
-                  "btn btn-sm flex-grow rounded-l-none" + (navIndex === null ? " btn-disabled" : "")
+                  "btn btn-sm flex-grow" + (navIndex === null ? " btn-disabled" : "")
                 }
                 onClick={() => navigateMove(null)}
               >
@@ -389,7 +398,7 @@ export default function ArchivedGame({ game }: { game: Game }) {
           </div>
         </div>
 
-        <div className="relative h-60 w-full min-w-fit">
+        <div className="relative h-60 w-full min-w-0">
           <div className="bg-base-300 flex h-full w-full min-w-[64px] flex-col rounded-lg p-4 shadow-sm">
             {game.endReason === "resigned"
               ? `The match was won by ${game.winner} after resignation.`

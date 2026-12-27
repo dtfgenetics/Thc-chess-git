@@ -1,13 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Dark Master Grower king</title>
-  <g stroke="#F5E7C8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#123D23" d="M28 108h72l-7-15H35z"/>
-    <path fill="#123D23" d="M40 93c1-22 8-35 24-42 16 7 23 20 24 42z"/>
-    <circle cx="64" cy="45" r="16" fill="#123D23"/>
-    <path fill="#D4A017" d="M35 38h58l-8-9H43z"/>
-    <path fill="#123D23" d="M47 29l5-18h24l5 18z"/>
-    <path fill="#4CAF50" d="M64 20c-8 5-11 11-8 18 5-2 8-5 10-10 3 4 8 6 13 6-2-7-6-11-15-14z"/>
-    <path d="M53 49c6 4 16 4 22 0M55 61c5 8 13 8 18 0" fill="none"/>
-    <path d="M43 84l-9-11m51 11 9-11" fill="none" stroke="#D4A017"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Dark Master Grower King">
+  <title>Dark Master Grower King</title>
+  <defs>
+    <linearGradient id="kk-dk-body" x1="0.18" y1="0" x2="0.88" y2="1">
+      <stop offset="0%" stop-color="#3E624C"/>
+      <stop offset="34%" stop-color="#223A2B"/>
+      <stop offset="74%" stop-color="#101E15"/>
+      <stop offset="100%" stop-color="#08100B"/>
+    </linearGradient>
+    <linearGradient id="kk-dk-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="48%" stop-color="#E3B43A"/>
+      <stop offset="100%" stop-color="#9B6B0D"/>
+    </linearGradient>
+    <linearGradient id="kk-dk-leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8BEA7F"/>
+      <stop offset="100%" stop-color="#2E8A3B"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Outer contrast halo -->
+    <g fill="none" stroke="#07140C" stroke-width="8.5">
+      <path d="M30 112 Q29 98 39 94 L44 64 L32 48 Q27 33 41 29 Q54 27 59 38 L64 26 L69 38 Q74 27 87 29 Q101 33 96 48 L84 64 L89 94 Q99 98 98 112 Z"/>
+      <path d="M64 26 V10 M54 17 H74"/>
+    </g>
+
+    <!-- Royal botanical-cross finial -->
+    <path d="M64 29 V11" stroke="#F2E2BA" stroke-width="5.5"/>
+    <path d="M53 18 H75" stroke="#F2E2BA" stroke-width="5.5"/>
+    <path d="M64 29 V11 M53 18 H75" stroke="url(#kk-dk-gold)" stroke-width="2.8"/>
+    <circle cx="64" cy="18" r="3.6" fill="url(#kk-dk-leaf)" stroke="#F2E2BA" stroke-width="1.8"/>
+
+    <!-- Arched royal crown lobes -->
+    <path d="M35 55 Q24 37 37 29 Q50 24 61 39 L64 56 Z" fill="url(#kk-dk-body)" stroke="#F2E2BA" stroke-width="3.6"/>
+    <path d="M93 55 Q104 37 91 29 Q78 24 67 39 L64 56 Z" fill="url(#kk-dk-body)" stroke="#F2E2BA" stroke-width="3.6"/>
+    <path d="M54 57 Q53 29 64 25 Q75 29 74 57 Z" fill="url(#kk-dk-body)" stroke="#F2E2BA" stroke-width="3.6"/>
+
+    <!-- Crown inner golden trim & jewel leaf crest -->
+    <path d="M40 36 Q46 31 53 41" fill="none" stroke="#A8D5B0" stroke-opacity="0.45" stroke-width="2.2"/>
+    <path d="M88 36 Q82 31 75 41" fill="none" stroke="#030705" stroke-opacity="0.40" stroke-width="3"/>
+    <path d="M64 33 C59 40 59 47 64 52 C69 47 69 40 64 33Z" fill="url(#kk-dk-leaf)" stroke="#F2E2BA" stroke-width="2"/>
+
+    <!-- Neck & torso -->
+    <path d="M44 63 Q41 80 37 94 H91 Q87 80 84 63 Z" fill="url(#kk-dk-body)" stroke="#F2E2BA" stroke-width="3.6"/>
+    <!-- Left specular highlight & right volume shade -->
+    <path d="M49 67 Q46 80 44 90" fill="none" stroke="#A8D5B0" stroke-opacity="0.45" stroke-width="3"/>
+    <path d="M74 63 H84 Q87 80 91 94 H79 Q77 79 74 63Z" fill="#030705" fill-opacity="0.40"/>
+
+    <!-- Gold crown headband & collar -->
+    <rect x="37" y="53" width="54" height="10" rx="4.5" fill="url(#kk-dk-gold)" stroke="#F2E2BA" stroke-width="3"/>
+    <circle cx="51" cy="58" r="2.1" fill="url(#kk-dk-leaf)" stroke="#F2E2BA" stroke-width="1"/>
+    <circle cx="64" cy="58" r="2.6" fill="url(#kk-dk-leaf)" stroke="#F2E2BA" stroke-width="1"/>
+    <circle cx="77" cy="58" r="2.1" fill="url(#kk-dk-leaf)" stroke="#F2E2BA" stroke-width="1"/>
+
+    <!-- Emblem engraved cleanly on torso -->
+    <path d="M64 72 L70 80 L64 88 L58 80 Z" fill="url(#kk-dk-gold)" fill-opacity="0.9" stroke="#F2E2BA" stroke-width="1.6"/>
+
+    <path d="M30.0 112.0 Q29.0 97.0 36.8 95.0 H91.2 Q99.0 97.0 98.0 112.0 Z" fill="url(#kk-dk-body)" stroke="#F2E2BA" stroke-width="3.6"/>
+    <path d="M39.8 99.5 H88.2" stroke="#A8D5B0" stroke-opacity="0.45" stroke-width="2.4"/>
+    <rect x="37.8" y="91.0" width="52.4" height="6" rx="3" fill="url(#kk-dk-gold)" stroke="#F2E2BA" stroke-width="2.6"/>
+    <line x1="34.0" y1="107.5" x2="94.0" y2="107.5" stroke="#D4A017" stroke-opacity="0.7" stroke-width="2"/>
+    
   </g>
 </svg>

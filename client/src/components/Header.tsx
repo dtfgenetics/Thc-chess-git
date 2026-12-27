@@ -1,25 +1,38 @@
-import { IconCrown, IconUser } from "@tabler/icons-react";
+import { IconUser } from "@tabler/icons-react";
+import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   return (
-    <header className="navbar border-base-300 dark:border-neutral mx-1 w-auto justify-center border-b-2 md:mx-16 lg:mx-40">
-      <div className="flex flex-1 items-center gap-2">
+    <header className="navbar border-base-300 dark:border-neutral mx-auto w-full max-w-[1360px] justify-between gap-2 border-b-2 px-2 sm:px-4 md:px-6">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <Link
           href="/"
-          className="btn btn-ghost no-animation p-0 text-xl font-black normal-case hover:bg-transparent md:text-2xl"
+          className="btn btn-ghost no-animation flex min-w-0 flex-nowrap items-center gap-2 px-1 text-lg font-black normal-case hover:bg-transparent sm:text-xl md:text-2xl"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-content">
-            <IconCrown size={22} />
-          </span>
-          Kush Kings Chess
+          <Image
+            src="/kush-kings-mark.svg"
+            alt=""
+            width={36}
+            height={36}
+            unoptimized
+            className="h-9 w-9 shrink-0 rounded-lg shadow-sm"
+          />
+          <span className="truncate">Kush Kings Chess</span>
         </Link>
-        <span className="badge badge-sm badge-secondary gap-0.5">THC Chess</span>
+        <span className="badge badge-sm badge-secondary hidden shrink-0 whitespace-nowrap font-bold sm:inline-flex">
+          THC Chess
+        </span>
       </div>
-      <div className="flex-none">
+      <div className="flex shrink-0 items-center gap-1">
         <ThemeToggle />
-        <label tabIndex={0} htmlFor="auth-modal" className="btn btn-ghost btn-circle avatar">
+        <label
+          tabIndex={0}
+          htmlFor="auth-modal"
+          aria-label="Open grower profile or sign in"
+          className="btn btn-ghost btn-circle avatar"
+        >
           <div className="w-10 rounded-full">
             <IconUser className="m-auto block h-full" />
           </div>

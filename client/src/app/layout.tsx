@@ -33,9 +33,12 @@ export const metadata = {
   },
   icons: {
     icon: [
+      { type: "image/svg+xml", url: "/kush-kings-mark.svg" },
       { type: "image/png", sizes: "32x32", url: "/favicon-32x32.png" },
-      { type: "image/png", sizes: "16x16", url: "/favicon-16x16.png" }
+      { type: "image/png", sizes: "16x16", url: "/favicon-16x16.png" },
+      { type: "image/x-icon", url: "/favicon.ico" }
     ],
+    shortcut: "/favicon.ico",
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" }
   },
   manifest: "/site.webmanifest",
@@ -51,7 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ContextProvider>
           <Header />
 
-          <main className="mx-1 flex min-h-[70vh] justify-center md:mx-16 lg:mx-40">
+          <main className="mx-auto flex min-h-[70vh] w-full max-w-[1360px] justify-center px-2 sm:px-4 md:px-6">
             {children}
           </main>
 
