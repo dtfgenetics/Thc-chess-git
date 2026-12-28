@@ -1,8 +1,9 @@
 export const KUSH_BOARD_THEME = {
-  lightSquare: "#F5E7C8",
-  darkSquare: "#123D23",
-  moveHighlight: "rgba(212, 160, 23, 0.45)",
-  legalMove: "rgba(76, 175, 80, 0.35)",
+  lightSquare: "#EFE0BE",
+  darkSquare: "#1B4D2E",
+  moveHighlight: "rgba(212, 160, 23, 0.48)",
+  legalMove: "rgba(76, 175, 80, 0.72)",
+  legalCapture: "rgba(212, 160, 23, 0.88)",
   checkWarning: "rgba(180, 58, 46, 0.55)",
   rightClickMarker: "rgba(46, 125, 50, 0.45)"
 } as const;

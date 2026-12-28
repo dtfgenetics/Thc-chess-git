@@ -45,31 +45,43 @@ export default function JoinGame() {
   }
 
   return (
-    <form
-      className={"input-group" + (notFound ? " tooltip tooltip-error tooltip-open" : "")}
-      data-tip="Invalid invite or session not found"
-      onSubmit={submitJoinGame}
-    >
-      <input
-        type="text"
-        placeholder="Invite link or session code"
-        className="input input-bordered"
-        name="joinGameCode"
-        id="joinGameCode"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-      />
-      <button
+    <div className="flex w-full flex-col gap-2">
+      <form
         className={
-          "btn btn-secondary" +
-          (buttonLoading ? " loading" : "") +
-          (!session?.user?.id ? " btn-disabled text-base-content" : "")
+          "flex w-full flex-col gap-2 sm:flex-row" +
+          (notFound ? " tooltip tooltip-error tooltip-open" : "")
         }
-        type="submit"
+        data-tip="Invalid invite or session not found"
+        onSubmit={submitJoinGame}
       >
-        Join Session
-      </button>
-    </form>
+        <input
+          type="text"
+          placeholder="Invite link or 6-char code"
+          aria-label="Invite link or session code"
+          className="input input-bordered min-w-0 flex-1 bg-base-100 text-base-content"
+          name="joinGameCode"
+          id="joinGameCode"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+        />
+        <button
+          className={
+            "btn btn-secondary shrink-0 whitespace-nowrap font-bold normal-case kush-action-btn" +
+            (buttonLoading ? " loading" : "") +
+            (!session?.user?.id ? " kush-btn-muted" : "")
+          }
+          type="submit"
+          disabled={buttonLoading || !session?.user?.id}
+        >
+          Join Session
+        </button>
+      </form>
+      {!session?.user?.id && (
+        <label htmlFor="auth-modal" className="btn btn-outline btn-xs self-start normal-case">
+          Sign in or play as guest to join
+        </label>
+      )}
+    </div>
   );
 }

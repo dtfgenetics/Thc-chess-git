@@ -41,9 +41,9 @@ export default function CreateGame() {
   }
 
   return (
-    <form className="form-control w-full max-w-xs gap-2" onSubmit={submitCreateGame}>
-      <label className="label cursor-pointer gap-4 rounded-xl bg-base-300 px-4">
-        <span className="label-text">Private grower invite only</span>
+    <form className="form-control w-full gap-2.5" onSubmit={submitCreateGame}>
+      <label className="label cursor-pointer gap-4 rounded-xl border border-base-content/10 bg-base-300/80 px-4 py-2.5">
+        <span className="label-text font-medium">Private grower invite only</span>
         <input
           type="checkbox"
           className="checkbox checkbox-primary"
@@ -52,12 +52,12 @@ export default function CreateGame() {
           disabled={buttonLoading}
         />
       </label>
-      <label className="label" htmlFor="createStartingSide">
-        <span className="label-text">Choose your side</span>
+      <label className="label py-0.5" htmlFor="createStartingSide">
+        <span className="label-text font-medium">Choose your side</span>
       </label>
-      <div className="input-group">
+      <div className="flex w-full flex-col gap-2 sm:flex-row">
         <select
-          className="select select-bordered"
+          className="select select-bordered min-w-0 flex-1 bg-base-100 text-base-content"
           name="createStartingSide"
           id="createStartingSide"
           disabled={buttonLoading}
@@ -68,9 +68,9 @@ export default function CreateGame() {
         </select>
         <button
           className={
-            "btn btn-primary" +
+            "btn btn-primary shrink-0 whitespace-nowrap font-bold normal-case kush-action-btn" +
             (buttonLoading ? " loading" : "") +
-            (!session?.user?.id ? " btn-disabled text-base-content" : "")
+            (!session?.user?.id ? " kush-btn-muted" : "")
           }
           type="submit"
           disabled={buttonLoading || !session?.user?.id}
@@ -78,6 +78,11 @@ export default function CreateGame() {
           Start Match
         </button>
       </div>
+      {!session?.user?.id && (
+        <label htmlFor="auth-modal" className="btn btn-outline btn-xs self-start normal-case">
+          Sign in or play as guest to host
+        </label>
+      )}
       {createError && (
         <div className="text-error text-sm" role="alert" aria-live="polite">
           {createError}

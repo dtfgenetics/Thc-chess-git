@@ -49,9 +49,9 @@
 
 /* Lobby shell */
 .kush-home-shell {
-  width: min(1180px, calc(100vw - 2rem));
+  width: 100%;
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2.5rem) 0 4rem;
+  padding: clamp(1rem, 2.5vw, 2rem) 0 3rem;
 }
 
 .kush-home-hero {
@@ -105,7 +105,7 @@
   max-width: 10ch;
   margin: 0.4rem 0 1rem;
   font-size: clamp(3.4rem, 8vw, 7.4rem);
-  font-weight: 1000;
+  font-weight: 900;
   line-height: 0.82;
   letter-spacing: -0.065em;
 }
@@ -181,15 +181,19 @@
 .kush-crown-mark {
   display: grid;
   place-items: center;
-  width: 6.8rem;
-  height: 6.8rem;
+  width: 7rem;
+  height: 7rem;
   margin-bottom: 1rem;
-  border: 1px solid rgba(217, 171, 59, 0.44);
-  border-radius: 50%;
-  color: rgba(235, 193, 82, 0.96);
-  font-size: 4.2rem;
-  line-height: 1;
-  box-shadow: 0 0 0 8px rgba(217, 171, 59, 0.04), 0 0 40px rgba(217, 171, 59, 0.09);
+  border: 1px solid rgba(217, 171, 59, 0.36);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 8px rgba(217, 171, 59, 0.05), 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.kush-crown-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .kush-home-emblem > span {
@@ -213,7 +217,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
   margin-top: 1rem;
 }
 
@@ -226,6 +230,8 @@
 }
 
 .kush-lobby-primary {
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
   padding: clamp(1rem, 2vw, 1.4rem);
   border-radius: 1.4rem;
@@ -248,13 +254,38 @@
   letter-spacing: -0.035em;
 }
 
+.kush-live-pill,
 .kush-section-heading > span {
-  padding: 0.36rem 0.55rem;
-  border: 1px solid hsl(var(--p) / 0.25);
+  padding: 0.36rem 0.65rem;
+  border: 1px solid hsl(var(--p) / 0.32);
   border-radius: 999px;
   color: hsl(var(--p));
   font-size: 0.68rem;
-  font-weight: 850;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kush-action-btn {
+  min-height: 3rem;
+  height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.75rem;
+  letter-spacing: 0.01em;
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+}
+
+.kush-action-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.kush-btn-muted,
+.kush-btn-muted:disabled {
+  background-color: hsl(var(--b3)) !important;
+  border: 1px solid hsl(var(--bc) / 0.22) !important;
+  color: hsl(var(--bc) / 0.7) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
 }
 
 .kush-lobby-actions {
@@ -291,7 +322,7 @@
   top: 0.6rem;
   color: hsl(var(--bc) / 0.08);
   font-size: 4.4rem;
-  font-weight: 1000;
+  font-weight: 900;
   line-height: 1;
   letter-spacing: -0.08em;
 }
@@ -424,14 +455,19 @@
 .kush-session-loading__mark {
   display: grid;
   place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 5.2rem;
+  height: 5.2rem;
   margin-bottom: 1rem;
   border: 1px solid hsl(var(--p) / 0.35);
-  border-radius: 50%;
-  color: hsl(var(--p));
-  font-size: 3.2rem;
-  box-shadow: 0 0 36px hsl(var(--p) / 0.08);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 0 36px hsl(var(--p) / 0.12);
+}
+
+.kush-session-loading__mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .kush-session-loading__eyebrow {
@@ -510,6 +546,28 @@
   }
 
   .kush-home-emblem {
+    min-height: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    text-align: left;
+  }
+
+  .kush-home-emblem .kush-crown-mark {
+    width: 3.6rem;
+    height: 3.6rem;
+    margin-bottom: 0;
+    border-radius: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .kush-home-emblem > strong {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+
+  .kush-home-emblem > small {
     display: none;
   }
 

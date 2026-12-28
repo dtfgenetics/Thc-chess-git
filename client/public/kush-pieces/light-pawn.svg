@@ -1,11 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Light Seedling pawn</title>
-  <g stroke="#123D23" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#F5E7C8" d="M31 108h66l-7-16H38z"/>
-    <path fill="#D4A017" d="M42 91c3-14 11-22 22-22s19 8 22 22z"/>
-    <path d="M64 76V35" fill="none" stroke="#2E7D32" stroke-width="7"/>
-    <path fill="#2E7D32" d="M61 49c-14-12-27-13-38-2 11 12 24 13 38 2zm6 0c14-12 27-13 38-2-11 12-24 13-38 2zM64 38c-7-11-7-20 0-28 8 8 8 17 0 28z"/>
-    <path fill="#F5E7C8" d="M45 79c5-7 11-10 19-10l-7 18zm38 0c-5-7-11-10-19-10l7 18z"/>
-    <path d="M50 92l14-8 14 8" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Light Seedling Pawn">
+  <title>Light Seedling Pawn</title>
+  <defs>
+    <linearGradient id="kk-lp-body" x1="0.18" y1="0" x2="0.88" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="38%" stop-color="#F5E7C3"/>
+      <stop offset="78%" stop-color="#DEC183"/>
+      <stop offset="100%" stop-color="#B89352"/>
+    </linearGradient>
+    <linearGradient id="kk-lp-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEFA1"/>
+      <stop offset="50%" stop-color="#E0B23A"/>
+      <stop offset="100%" stop-color="#9E6E10"/>
+    </linearGradient>
+    <linearGradient id="kk-lp-leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#63C763"/>
+      <stop offset="100%" stop-color="#1F6D32"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Outer contrast halo -->
+    <g fill="none" stroke="#FFF8E6" stroke-width="8.5">
+      <circle cx="64" cy="40" r="15.5"/>
+      <path d="M46 57 H82 L80 65 H48 Z"/>
+      <path d="M50 65 Q48 82 42 94 H86 Q80 82 78 65 Z"/>
+      <path d="M34 112 Q33 98 43 94 H85 Q95 98 94 112 Z"/>
+    </g>
+
+    <!-- Subtle tiny sprout crown tucked on head crest -->
+    <path d="M64 26 C59 18 53 16 49 18 C52 24 58 27 64 27Z" fill="url(#kk-lp-leaf)" stroke="#122417" stroke-width="2.4"/>
+    <path d="M64 26 C69 18 75 16 79 18 C76 24 70 27 64 27Z" fill="url(#kk-lp-leaf)" stroke="#122417" stroke-width="2.4"/>
+
+    <!-- Flared pedestal torso -->
+    <path d="M50 63 Q48 81 42 94 H86 Q80 81 78 63 Z" fill="url(#kk-lp-body)" stroke="#122417" stroke-width="3.6"/>
+    <path d="M69 63 H78 Q80 81 86 94 H74 Q72 80 69 63Z" fill="#8A6A34" fill-opacity="0.24"/>
+    <path d="M55 68 Q53 81 49 90" fill="none" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="2.6"/>
+
+    <!-- Classic Staunton orb head -->
+    <circle cx="64" cy="40" r="15.5" fill="url(#kk-lp-body)" stroke="#122417" stroke-width="3.6"/>
+    <path d="M54 34 A11 11 0 0 1 63 29" fill="none" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3"/>
+    <path d="M72 30 A14 14 0 0 1 70 54 A15 15 0 0 0 72 30 Z" fill="#8A6A34" fill-opacity="0.24"/>
+
+    <!-- Gold collar ring -->
+    <rect x="46" y="54" width="36" height="9" rx="4.5" fill="url(#kk-lp-gold)" stroke="#122417" stroke-width="3"/>
+
+    <path d="M35.0 112.0 Q34.0 97.0 40.8 95.0 H87.2 Q94.0 97.0 93.0 112.0 Z" fill="url(#kk-lp-body)" stroke="#122417" stroke-width="3.6"/>
+    <path d="M43.8 99.5 H84.2" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="2.4"/>
+    <rect x="41.8" y="91.0" width="44.4" height="6" rx="3" fill="url(#kk-lp-gold)" stroke="#122417" stroke-width="2.6"/>
+    <line x1="39.0" y1="107.5" x2="89.0" y2="107.5" stroke="#5A4420" stroke-opacity="0.7" stroke-width="2"/>
+    
   </g>
 </svg>

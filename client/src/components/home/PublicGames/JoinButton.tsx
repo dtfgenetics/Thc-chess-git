@@ -16,12 +16,12 @@ export default function JoinButton({ code }: { code: string }) {
   return (
     <button
       className={
-        "btn btn-secondary btn-xs focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100" +
+        "btn btn-secondary btn-sm whitespace-nowrap font-bold normal-case" +
         (isLoading ? " btn-disabled" : "")
       }
       onClick={handleJoin}
     >
-      Join Session
+      Join
     </button>
   );
 }
