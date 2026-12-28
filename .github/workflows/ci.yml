@@ -44,6 +44,12 @@ jobs:
       - name: Build client
         run: pnpm build:client
 
+      - name: Verify live board marker state remains iterable
+        run: node scripts/live-square-state-contract.mjs
+
+      - name: Verify rendered header and release checks agree
+        run: node scripts/live-header-contract.mjs
+
       - name: Validate public runtime contract
         run: |
           node --input-type=module <<'NODE'

@@ -17,5 +17,11 @@ export function lobbyReducer(lobby: Lobby, action: Action): Lobby {
 }
 
 export function squareReducer(squares: CustomSquares, action: Partial<CustomSquares>) {
-    return { ...squares, ...action };
+    const next = { ...squares, ...action };
+    return {
+        options: next.options ?? {},
+        lastMove: next.lastMove ?? {},
+        rightClicked: next.rightClicked ?? {},
+        check: next.check ?? {}
+    };
 }

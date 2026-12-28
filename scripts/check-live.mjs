@@ -36,10 +36,14 @@ async function checkFrontend(url, label) {
   must(/Kush Kings Chess/i.test(body), `${label} is missing game identity`);
   for (const marker of [
     'data-dtf-shell="header-v6"',
-    'data-dtf-sitewide-header="canonical-five-v1"',
+    'data-dtf-sitewide-header="canonical-eight-v1"',
+    '>Home</a>',
     '>Seeds</a>',
     '>Learn</a>',
+    '>Courses</a>',
+    '>Diagnostic</a>',
     '>Games</a>',
+    '>Community</a>',
     '>Shop</a>'
   ]) must(body.includes(marker), `${label} missing V6 marker: ${marker}`);
   console.log(`PASS ${label}: ${response.url}`);
