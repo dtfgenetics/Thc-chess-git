@@ -2,7 +2,7 @@ import type { Game, User } from "@chessu/types";
 
 type DatabaseTimestamp = Date | string | number | null | undefined;
 
-export type GameRow = {
+export interface GameRow {
     id?: number | null;
     winner?: Game["winner"] | null;
     end_reason?: Game["endReason"] | null;
@@ -13,7 +13,7 @@ export type GameRow = {
     black_name?: string | null;
     started_at?: DatabaseTimestamp;
     ended_at?: DatabaseTimestamp;
-};
+}
 
 function toTimestamp(value: DatabaseTimestamp): number | undefined {
     if (value instanceof Date) return value.getTime();
